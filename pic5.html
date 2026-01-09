@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathish Kumar | Photographer & Video Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.5s ease;
+            transform: translateY(0);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: padding 0.5s ease;
+        }
+
+        header.scrolled .header-container {
+            padding: 10px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: left 0.5s ease;
+        }
+
+        .logo:hover::after {
+            left: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1a252f;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.8s ease;
+        }
+
+        .section-title.visible:after {
+            transform: scaleX(1);
+        }
+
+        /* Tools/Skills Section */
+        .tools-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96c93d, #feca57);
+            background-size: 200% 100%;
+            animation: gradientMove 3s infinite linear;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-icon i {
+            transition: transform 0.5s ease;
+        }
+
+        .tool-card:hover .tool-icon i {
+            transform: scale(1.2);
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .tool-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Tool-specific colors */
+        .premiere-pro { color: #00005b; }
+        .after-effects { color: #d291ff; }
+        .davinci-resolve { color: #ff2a00; }
+        .lightroom { color: #2e5be0; }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+        }
+
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px 25px;
+            margin: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--secondary-color);
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: white;
+        }
+
+        .filter-btn.active::before, .filter-btn:hover::before {
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: popIn 0.6s forwards;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2) rotate(3deg);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .image-overlay h4 {
+            color: white;
+            transform: translateY(20px);
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .image-overlay h4 {
+            transform: translateY(0);
+        }
+
+        /* Google Drive Section */
+        .drive-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .drive-section h2 {
+            color: white;
+        }
+
+        .drive-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .drive-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .drive-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            color: var(--primary-color);
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .drive-link:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .drive-link i {
+            font-size: 1.8rem;
+            color: #4285F4;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.8s ease;
+        }
+
+        .about-image:hover img {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--secondary-color);
+            border-radius: 10px;
+            z-index: -1;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover::before {
+            transform: translate(10px, 10px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover i {
+            transform: rotateY(360deg);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .contact::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--primary-color), transparent);
+            z-index: -1;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .contact-details p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-details p:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-details i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary-color), #ff9f43, var(--secondary-color));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-column ul li:hover {
+            transform: translateX(5px);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Floating back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 1200px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-image {
+            width: 100%;
+            height: 80vh;
+            object-fit: contain;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1002;
+        }
+
+        .close-lightbox:hover {
+            color: var(--secondary-color);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .lightbox-nav button:hover {
+            background: var(--secondary-color);
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            color: white;
+            padding: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-text, .about-image {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.5s ease;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .drive-link {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 90vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lightbox-image {
+                height: 60vh;
+            }
+            
+            .tool-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="close-lightbox">&times;</span>
+        <div class="lightbox-content">
+            <div class="lightbox-nav">
+                <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+    
+    <!-- Floating Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Sathish<span>Kumar</span></a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#tools" class="nav-link">My Tools</a></li>
+                <li><a href="#gallery" class="nav-link">Portfolio</a></li>
+                <li><a href="#drive" class="nav-link">All Photos</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <!-- REPLACE THIS WITH YOUR OWN HERO IMAGE -->
+            <!-- Use one of your best photos as hero background -->
+            <img src="DSC00092.jpg" alt="Sathish Kumar Photography Hero Image" id="heroImage">
+        </div>
+        <div class="hero-content">
+            <h1>Sathish Kumar - Photographer & Video Editor</h1>
+            <p>Professional portrait photography and video editing services. Specializing in capturing emotions and creating stunning visual stories using industry-leading tools.</p>
+            <a href="#contact" class="btn btn-pulse"><i class="fas fa-calendar-alt"></i> Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title fade-in">My Professional Toolkit</h2>
+            <p class="section-subtitle fade-in" style="text-align: center; max-width: 700px; margin: 0 auto 30px;">I use industry-leading software to bring your vision to life with precision and creativity</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card fade-in">
+                    <div class="tool-icon">
+                        <i class="fab fa-adobe premiere-pro"></i>
+                    </div>
+                    <h3>Adobe Premiere Pro</h3>
+                    <p>Professional video editing for seamless storytelling, color grading, and dynamic transitions.</p>
+                    <div class="skill-level" style="margin-top: 15px;">
+                        <div style="background: #f0f0f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 95%; height: 100%; background: linear-gradient(90deg, #00005b, #4ecdc4);"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Expert Level</p>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-icon">
+                        <i class="fab fa-adobe after-effects"></i>
+                    </div>
+                    <h3>Adobe After Effects</h3>
+                    <p>Motion graphics, visual effects, and compositing for stunning video enhancements.</p>
+                    <div class="skill-level" style="margin-top: 15px;">
+                        <div style="background: #f0f0f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #d291ff, #45b7d1);"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Advanced Level</p>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-icon">
+                        <i class="fas fa-film davinci-resolve"></i>
+                    </div>
+                    <h3>DaVinci Resolve</h3>
+                    <p>Hollywood-grade color correction and professional video editing with advanced color science.</p>
+                    <div class="skill-level" style="margin-top: 15px;">
+                        <div style="background: #f0f0f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 88%; height: 100%; background: linear-gradient(90deg, #ff2a00, #ffaa00);"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Advanced Level</p>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-icon">
+                        <i class="fab fa-adobe lightroom"></i>
+                    </div>
+                    <h3>Adobe Lightroom</h3>
+                    <p>Professional photo editing, color grading, and batch processing for perfect portraits.</p>
+                    <div class="skill-level" style="margin-top: 15px;">
+                        <div style="background: #f0f0f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 92%; height: 100%; background: linear-gradient(90deg, #2e5be0, #96c93d);"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Expert Level</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="max-width: 800px; margin: 0 auto 20px;">With expertise in these professional tools, I can handle everything from basic photo editing to complex video productions, ensuring your content stands out with professional quality.</p>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-video"></i> Discuss Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in">My Portfolio</h2>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="male">Male Portraits</button>
+                <button class="filter-btn" data-filter="female">Female Portraits</button>
+                <button class="filter-btn" data-filter="couple">Couples</button>
+                <button class="filter-btn" data-filter="studio">Studio</button>
+            </div>
+            <div class="gallery-grid">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#drive" class="btn btn-secondary"><i class="fas fa-cloud"></i> View Complete Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Drive Section -->
+    <section class="drive-section" id="drive">
+        <div class="container">
+            <div class="drive-container">
+                <div class="drive-icon">
+                    <i class="fab fa-google-drive"></i>
+                </div>
+                <h2>Complete Portfolio on Google Drive</h2>
+                <p>Access my complete collection of portraits, video projects, edited photos, and creative work. Everything is organized for easy viewing and sharing.</p>
+                
+                <div class="drive-info" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 30px 0;">
+                    <h3 style="color: white; margin-bottom: 15px;">Portfolio Includes:</h3>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 20px 0;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-camera" style="font-size: 2rem; margin-bottom: 10px; color: var(--secondary-color);"></i>
+                            <p>500+ Professional Photos</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <i class="fas fa-video" style="font-size: 2rem; margin-bottom: 10px; color: var(--secondary-color);"></i>
+                            <p>Video Projects & Edits</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <i class="fas fa-magic" style="font-size: 2rem; margin-bottom: 10px; color: var(--secondary-color);"></i>
+                            <p>Before & After Edits</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <i class="fas fa-folder" style="font-size: 2rem; margin-bottom: 10px; color: var(--secondary-color);"></i>
+                            <p>Organized Collections</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Replace this URL with your actual Google Drive link -->
+                <a href="https://drive.google.com/drive/folders/1NapusiToBYd6_LdJ-cp9_VQnx6_4MQHz?usp=sharing" target="_blank" class="drive-link">
+                    <i class="fab fa-google-drive"></i>
+                    Access My Complete Google Drive Portfolio
+                </a>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                    <i class="fas fa-info-circle"></i> Contact me for high-resolution files or specific project requests
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="about-content">
+                <div class="about-text slide-in-left">
+                    <h3>Sathish Kumar - Photographer & Video Editor</h3>
+                    <p>Hello! I'm Sathish Kumar, a passionate photographer and video editor based in Tiruppur. With expertise in both photography and post-production, I offer complete visual solutions for individuals and businesses.</p>
+                    <p>My journey began with a love for capturing moments, which evolved into mastering professional editing tools like Premiere Pro, After Effects, DaVinci Resolve, and Lightroom. I believe in creating visuals that not only look beautiful but also tell compelling stories.</p>
+                    <p>Whether it's a portrait session, video project, or creative editing work, I combine technical expertise with artistic vision to deliver exceptional results. My work is organized and available on Google Drive, making it easy for clients to access and share their content.</p>
+                    <p>I stay updated with the latest trends in photography and video editing, ensuring my work meets professional standards while maintaining a unique creative touch.</p>
+                    <a href="#contact" class="btn"><i class="fas fa-comment-alt"></i> Let's Create Together</a>
+                </div>
+                <div class="about-image slide-in-right">
+                    <!-- REPLACE THIS WITH YOUR OWN PHOTO -->
+                    <img src="DSC00085.jpg" alt="Sathish Kumar - Photographer & Editor">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">My Services</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fas fa-camera"></i>
+                    <h3>Portrait Photography</h3>
+                    <p>Professional portrait sessions for individuals, families, couples, and special occasions.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Editing</h3>
+                    <p>Professional video editing, color grading, and post-production using industry tools.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-magic"></i>
+                    <h3>Photo Editing</h3>
+                    <p>Professional photo retouching, color correction, and enhancement in Lightroom.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-film"></i>
+                    <h3>Motion Graphics</h3>
+                    <p>Creative motion graphics and visual effects using After Effects.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-palette"></i>
+                    <h3>Color Grading</h3>
+                    <p>Professional color correction and grading in DaVinci Resolve.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Complete Projects</h3>
+                    <p>End-to-end visual projects from shooting to final edited delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Start Your Project</h2>
+            <div class="contact-container">
+                <div class="contact-info slide-in-left">
+                    <h3>Get in Touch</h3>
+                    <p>Ready to create stunning visuals? Contact me to discuss your photography or video editing project.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i>Tiruppur to Palladam TKT Mill Tiruppur-641665, Tamil Nadu</p>
+                        <p><i class="fas fa-phone"></i> +91 9894541308</p>
+                        <p><i class="fas fa-envelope"></i>kumarsathish29052@gmail.com</p>
+                        <p><i class="fas fa-clock"></i> Available: Mon-Sat, 9 AM - 7 PM</p>
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 9894541308</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    
+                    <div style="margin-top: 30px; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                        <h4>Portfolio Access</h4>
+                        <p>All my photos, videos, and projects are available on Google Drive.</p>
+                        <a href="#drive" class="btn" style="margin-top: 10px; background: var(--primary-color);">
+                            <i class="fab fa-google-drive"></i> View Drive Portfolio
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form slide-in-right">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed *</label>
+                            <select id="service" required>
+                                <option value="">Select a service</option>
+                                <option value="photography">Portrait Photography</option>
+                                <option value="video-edit">Video Editing</option>
+                                <option value="photo-edit">Photo Editing</option>
+                                <option value="motion-graphics">Motion Graphics</option>
+                                <option value="color-grading">Color Grading</option>
+                                <option value="complete-project">Complete Project</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date (Optional)</label>
+                            <input type="date" id="date">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea id="message" rows="5" required placeholder="Describe your project, requirements, and vision..."></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Project Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column fade-in">
+                    <h3>Sathish Kumar Photography & Editing</h3>
+                    <p>Professional photographer and video editor specializing in portraits, video editing, and creative visual projects using industry-leading tools.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column fade-in">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tools">My Tools</a></li>
+                        <li><a href="#gallery">Portfolio</a></li>
+                        <li><a href="#drive">Google Drive</a></li>
+                        <li><a href="#about">About Me</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in">
+                    <h3>Expertise</h3>
+                    <p><i class="fab fa-adobe"></i> Adobe Premiere Pro</p>
+                    <p><i class="fab fa-adobe"></i> Adobe After Effects</p>
+                    <p><i class="fas fa-film"></i> DaVinci Resolve</p>
+                    <p><i class="fab fa-adobe"></i> Adobe Lightroom</p>
+                    <p><i class="fas fa-camera"></i> Portrait Photography</p>
+                    <p><i class="fas fa-video"></i> Video Editing</p>
+                </div>
+            </div>
+            <div class="copyright fade-in">
+                <p>&copy; 2023 Sathish Kumar Photography & Editing. All rights reserved. | Phone: +91 9894541308 | Email: kumarsathish29052@gmail.com</p>
+                <p style="margin-top: 10px;">All photos and videos taken/edited by Sathish Kumar. Portfolio available on Google Drive.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+            hamburger.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.querySelector('i').classList.add('fa-bars');
+                hamburger.querySelector('i').classList.remove('fa-times');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                link.classList.add('active');
+            });
+        });
+        
+        // Your Gallery Images - Using your local files
+        const galleryItems = [
+            { 
+                category: 'male', 
+                img: 'IMG_3132.JPEG', 
+                title: 'Professional Headshot',
+                description: 'Corporate portrait for business profile'
+            },
+            { 
+                category: 'female', 
+                img: '_41A5143.jpg', 
+                title: 'Elegant Portrait',
+                description: 'Studio session with natural lighting'
+            },
+            { 
+                category: 'couple', 
+                img: '_41A4523.jpg', 
+                title: 'Couple Portrait',
+                description: 'Romantic outdoor couple session'
+            },
+            { 
+                category: 'studio', 
+                img: 'DSC06844.jpg', 
+                title: 'Studio Session',
+                description: 'Professional studio lighting setup'
+            },
+            { 
+                category: 'male', 
+                img: 'IMG_3131.JPEG', 
+                title: 'Casual Portrait',
+                description: 'Lifestyle portrait in natural setting'
+            },
+            { 
+                category: 'female', 
+                img: 'DSC00260.jpg', 
+                title: 'Creative Portrait',
+                description: 'Artistic portrait with creative lighting'
+            },
+            { 
+                category: 'couple', 
+                img: '_41A4351.jpg', 
+                title: 'Engagement Shoot',
+                description: 'Outdoor engagement photography'
+            },
+            { 
+                category: 'studio', 
+                img: '_41A4548.jpg', 
+                title: 'Studio Lighting',
+                description: 'Professional studio portrait session'
+            },
+            { 
+                category: 'male', 
+                img: 'IMG_3133.JPEG', 
+                title: 'Business Portrait',
+                description: 'Corporate headshot for professional use'
+            },
+            { 
+                category: 'female', 
+                img: '3 (1).jpg', 
+                title: 'Natural Light Portrait',
+                description: 'Golden hour outdoor portrait'
+            },
+            { 
+                category: 'couple', 
+                img: 'DSC00056.jpg', 
+                title: 'Romantic Couple',
+                description: 'Intimate couple portrait session'
+            },
+            { 
+                category: 'studio', 
+                img: '_41A5125.jpg', 
+                title: 'Professional Studio',
+                description: 'High-end studio photography'
+            }
+        ];
+        
+        // Hero Background Images - Add your own hero images here
+        // Use your best photos for hero background rotation
+        const heroImages = [
+            's1.jpg',
+            's2.jpg',
+            'DSC00260.jpg',
+            '_41A5143.jpg'
+        ];
+        
+        // Initialize gallery
+        const galleryGrid = document.querySelector('.gallery-grid');
+        
+        function renderGallery(filter = 'all') {
+            galleryGrid.innerHTML = '';
+            
+            const filteredItems = filter === 'all' 
+                ? galleryItems 
+                : galleryItems.filter(item => item.category === filter);
+            
+            filteredItems.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.category = item.category;
+                galleryItem.dataset.index = index;
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    <div class="image-overlay">
+                        <h4>${item.title}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', () => openLightbox(index, filter));
+                
+                galleryGrid.appendChild(galleryItem);
+                
+                // Add staggered animation
+                setTimeout(() => {
+                    galleryItem.style.animationDelay = `${index * 0.1}s`;
+                }, 10);
+            });
+        }
+        
+        // Lightbox functionality
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeLightbox = document.querySelector('.close-lightbox');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentImageIndex = 0;
+        let currentFilter = 'all';
+        let currentImages = [];
+        
+        function openLightbox(index, filter = 'all') {
+            currentFilter = filter;
+            currentImages = filter === 'all' 
+                ? galleryItems 
+                : galleryItems.filter(item => item.category === filter);
+            
+            currentImageIndex = index;
+            updateLightbox();
+            lightboxModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function updateLightbox() {
+            const item = currentImages[currentImageIndex];
+            lightboxImage.src = item.img;
+            lightboxImage.alt = item.title;
+            lightboxCaption.innerHTML = `<strong>${item.title}</strong><br>${item.description}`;
+        }
+        
+        function closeLightboxModal() {
+            lightboxModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % currentImages.length;
+            updateLightbox();
+        }
+        
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+            updateLightbox();
+        }
+        
+        // Lightbox event listeners
+        closeLightbox.addEventListener('click', closeLightboxModal);
+        nextBtn.addEventListener('click', showNextImage);
+        prevBtn.addEventListener('click', showPrevImage);
+        
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightboxModal();
+            }
+        });
+        
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (lightboxModal.style.display === 'block') {
+                if (e.key === 'Escape') closeLightboxModal();
+                if (e.key === 'ArrowRight') showNextImage();
+                if (e.key === 'ArrowLeft') showPrevImage();
+            }
+        });
+        
+        // Set up filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Add animation to button
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Filter gallery
+                const filter = button.dataset.filter;
+                renderGallery(filter);
+            });
+        });
+        
+        // Initialize gallery with all items
+        renderGallery();
+        
+        // Hero image rotation with YOUR images
+        const heroImage = document.getElementById('heroImage');
+        let heroImageIndex = 0;
+        
+        function rotateHeroImage() {
+            heroImageIndex = (heroImageIndex + 1) % heroImages.length;
+            heroImage.src = heroImages[heroImageIndex];
+            heroImage.style.opacity = '0';
+            setTimeout(() => {
+                heroImage.style.opacity = '1';
+            }, 100);
+        }
+        
+        // Start hero image rotation every 8 seconds
+        if (heroImages.length > 1) {
+            // Preload all hero images first
+            heroImages.forEach((src, index) => {
+                const img = new Image();
+                img.src = src;
+            });
+            
+            setInterval(rotateHeroImage, 8000);
+        }
+        
+        // If you only have one hero image, don't rotate
+        if (heroImages.length === 1) {
+            heroImage.src = heroImages[0];
+        }
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+            
+            // Animate the submit button
+            const submitBtn = contactForm.querySelector('.btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission with a timeout
+            setTimeout(() => {
+                // Show success message
+                alert(`Thank you ${name}! Your project request has been received. I will contact you at ${phone} or ${email} within 24 hours to discuss your ${service} project.`);
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Add a success animation
+                submitBtn.style.backgroundColor = '#2ecc71';
+                setTimeout(() => {
+                    submitBtn.style.backgroundColor = '';
+                }, 1000);
+            }, 1500);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            // Header effect
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Back to top button
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+            
+            // Scroll animations for elements
+            const fadeElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                    
+                    // Special handling for section titles
+                    if (element.classList.contains('section-title')) {
+                        setTimeout(() => {
+                            element.classList.add('visible');
+                        }, 300);
+                    }
+                }
+            });
+        });
+        
+        // Back to top functionality
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Initialize scroll animations on page load
+        window.dispatchEvent(new Event('scroll'));
+        
+        // Set minimum date for booking to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        
+        // Update Google Drive link with your actual link
+        const driveLinks = document.querySelectorAll('a[href*="YOUR_DRIVE_LINK_HERE"]');
+        driveLinks.forEach(link => {
+            // Replace this with your actual Google Drive folder link
+            link.href = "https://drive.google.com/drive/folders/1NapusiToBYd6_LdJ-cp9_VQnx6_4MQHz?usp=sharing";
+        });
+        
+        // Typing animation for hero text
+        const heroTitle = document.querySelector('.hero-content h1');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                heroTitle.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        
+        // Start typing animation after a brief delay
+        setTimeout(typeWriter, 1000);
+        
+        // Tool icons hover effect
+        document.querySelectorAll('.tool-icon i').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.3) rotate(10deg)';
+            });
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Preload images for better performance
+        function preloadImages() {
+            // Preload gallery images
+            galleryItems.forEach(item => {
+                const img = new Image();
+                img.src = item.img;
+            });
+            
+            // Preload hero images
+            heroImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        }
+        
+        // Call preload function
+        window.addEventListener('load', preloadImages);
+    </script>
+</body>
+</html>
